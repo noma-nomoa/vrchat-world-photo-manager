@@ -993,6 +993,74 @@
 
               <section
                 class="photo-editor-section photo-editor-accordion-section"
+                data-photo-editor-accordion="digicam"
+              >
+                <div class="photo-editor-accordion-heading">
+                  <button
+                    type="button"
+                    class="photo-editor-accordion-toggle"
+                    data-photo-editor-accordion-toggle="digicam"
+                    aria-expanded="false"
+                    aria-controls="photo-editor-digicam-panel"
+                  >
+                    <span>平成デジカメ</span>
+                    <span class="material-symbols-outlined photo-editor-accordion-chevron">
+                      expand_more
+                    </span>
+                  </button>
+                  <button
+                    id="photo-editor-digicam-reset-btn"
+                    type="button"
+                    class="photo-editor-slider-reset"
+                    aria-label="平成デジカメをリセット"
+                    title="平成デジカメをリセット"
+                  >
+                    <span class="material-symbols-outlined">restart_alt</span>
+                  </button>
+                </div>
+                <div
+                  id="photo-editor-digicam-panel"
+                  class="photo-editor-accordion-panel"
+                  hidden
+                >
+                  <div id="photo-editor-digicam-presets" class="photo-editor-digicam-presets"></div>
+                  <div class="photo-editor-slider-row">
+                    <div class="photo-editor-slider-label">
+                      <span>フィルターの強さ</span>
+                      <span id="photo-editor-digicam-strength-value">100</span>
+                    </div>
+                    <input
+                      id="photo-editor-digicam-strength"
+                      type="range"
+                      min="0"
+                      max="150"
+                      value="100"
+                    />
+                  </div>
+                  <div class="photo-editor-digicam-date-row">
+                    <button
+                      id="photo-editor-digicam-date-toggle"
+                      type="button"
+                      class="small-action-button photo-editor-toggle-button"
+                      aria-pressed="true"
+                    >
+                      日付を入れる
+                    </button>
+                    <label class="photo-editor-select-field" for="photo-editor-digicam-date-format">
+                      <span>日付の形</span>
+                      <select id="photo-editor-digicam-date-format">
+                        <option value="yy">'26 12 12</option>
+                        <option value="ymd">2026 12 12</option>
+                        <option value="ymdhm">2026/12/12 21:30</option>
+                      </select>
+                    </label>
+                  </div>
+                  <p id="photo-editor-digicam-note" class="photo-editor-digicam-note"></p>
+                </div>
+              </section>
+
+              <section
+                class="photo-editor-section photo-editor-accordion-section"
                 data-photo-editor-accordion="adjustments"
               >
                 <div class="photo-editor-accordion-heading">
@@ -2189,6 +2257,7 @@
     <script src="./photo-editor-session.js"></script>
     <script src="./photo-editor-save.js"></script>
     <script src="./photo-editor-color-core.js"></script>
+    <script src="./photo-editor-digicam.js"></script>
     <script src="./photo-list-query.js"></script>
     <script src="./photo-editor-image-resources.js"></script>
     <script src="./renderer.js"></script>

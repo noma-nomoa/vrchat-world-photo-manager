@@ -18,7 +18,7 @@ const RUNTIME_FILES = [
   'src/index.js', 'src/index.html', 'src/preload.js', 'src/db.js', 'src/renderer.js',
   'src/app-data-backup-service.js', 'src/photo-editor-session.js',
   'src/photo-editor-save.js', 'src/photo-editor-color-core.js', 'src/photo-editor-worker.js',
-  'src/photo-list-query.js', 'src/photo-metadata.js', 'src/photo-record.js',
+  'src/photo-editor-digicam.js', 'src/photo-list-query.js', 'src/photo-metadata.js', 'src/photo-record.js',
   'src/photo-import-service.js', 'src/concurrency.js',
   'src/ai-subject-model-catalog.js', 'src/ai-subject-model-store.js',
   'src/photo-editor-image-resources.js', 'src/thumbnail-store.js',

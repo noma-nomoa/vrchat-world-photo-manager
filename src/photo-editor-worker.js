@@ -1,6 +1,7 @@
 'use strict';
 
 importScripts('photo-editor-color-core.js');
+importScripts('photo-editor-digicam.js');
 
 const PHOTO_EDITOR_RADIAL_BLUR_MIN_RADIUS = 0.08;
 const PHOTO_EDITOR_RADIAL_BLUR_MAX_RADIUS = 1.12;
@@ -1182,6 +1183,9 @@ function applyPhotoEditorEffectsToCanvas(ctx, payload) {
     payload.curve || {}
   );
   applyPhotoEditorBlurEffectToCanvas(ctx, width, height, payload.blur || {}, {
+    isInteractivePreview,
+  });
+  PhotoEditorDigicam.applyToCanvas(ctx, width, height, payload.digicam || null, {
     isInteractivePreview,
   });
   applyPhotoEditorMasksToCanvas(

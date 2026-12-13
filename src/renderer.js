@@ -312,6 +312,27 @@ const photoEditorPresetNameInput = document.getElementById(
 const photoEditorSavePresetButton = document.getElementById(
   'photo-editor-save-preset-btn'
 );
+const photoEditorDigicamResetButton = document.getElementById(
+  'photo-editor-digicam-reset-btn'
+);
+const photoEditorDigicamPresetList = document.getElementById(
+  'photo-editor-digicam-presets'
+);
+const photoEditorDigicamStrengthInput = document.getElementById(
+  'photo-editor-digicam-strength'
+);
+const photoEditorDigicamStrengthValue = document.getElementById(
+  'photo-editor-digicam-strength-value'
+);
+const photoEditorDigicamDateToggle = document.getElementById(
+  'photo-editor-digicam-date-toggle'
+);
+const photoEditorDigicamDateFormatSelect = document.getElementById(
+  'photo-editor-digicam-date-format'
+);
+const photoEditorDigicamNote = document.getElementById(
+  'photo-editor-digicam-note'
+);
 const photoEditorCropPresetList = document.getElementById(
   'photo-editor-crop-presets'
 );
@@ -1439,6 +1460,58 @@ const PHOTO_EDITOR_CURVE_CHANNELS = Object.freeze({
     { key: 's', label: 'S' },
     { key: 'v', label: 'V' },
   ],
+});
+// Heisei digicam look (src/photo-editor-digicam.js). Names and notes follow the
+// noooma web tool; the processing values live in that module.
+const PHOTO_EDITOR_DIGICAM_LABELS = Object.freeze({
+  flash: {
+    label: '夜フラッシュ',
+    note: '正面から光を当てた夜の 1 枚。手前は白く飛び、背景は青黒く沈む。',
+  },
+  y2016: {
+    label: '2016 ピンク',
+    note: '彩度を抑えて黒を浮かせた、ピンク寄りの淡い色。2016 年ごろの SNS の色味。',
+  },
+  ccd: {
+    label: '昼の CCD',
+    note: '色が濃く、明るい所はあっさり飛ぶ。輪郭に白いふちが出る、昼間のオート撮影。',
+  },
+  vga: {
+    label: 'VGA ケータイ',
+    note: '640×480 相当まで落とした、ガラケーのカメラの画質。黄緑にかぶり、ブロック状に崩れる。',
+  },
+  indoor: {
+    label: '部屋あかり',
+    note: '電球の下でオートのまま撮った、オレンジにかぶった 1 枚。暗くてざらつき、少しぶれる。',
+  },
+  green: {
+    label: 'みどり澄みカラー',
+    note: '緑と青空が濃く澄み、肌はほんのり赤み。暗い所でもノイズが少ない。',
+  },
+  gold: {
+    label: 'あったか黄色',
+    note: '全体が黄色く暖かく、赤と黄色が濃い。白は少しクリーム色で、階調はやや眠い。',
+  },
+  skin: {
+    label: '肌きれいオート',
+    note: '明るめで、肌がなめらかで血色よく、赤がきれい。全体のクセは少ない。',
+  },
+  cool: {
+    label: '青みシャープ',
+    note: '青く冷たい色で、くっきり硬い。輪郭が強く、コントラストが高い。',
+  },
+  sky: {
+    label: '深い青空',
+    note: '空や水の青が深く沈み、それ以外は素直。すっきりした抜けのよい色。',
+  },
+  paint: {
+    label: '水彩ノイズ消し',
+    note: '暗い所のざらつきを消しすぎて、細かい所が水彩画のように塗りつぶされる。そのぶん輪郭は強い。',
+  },
+});
+const PHOTO_EDITOR_DIGICAM_GROUP_LABELS = Object.freeze({
+  scene: '場面',
+  color: '色づくり',
 });
 const PHOTO_EDITOR_CURVE_DEFAULT_POINTS = Object.freeze([0, 0.25, 0.5, 0.75, 1]);
 const PHOTO_EDITOR_CURVE_HISTOGRAM_BINS = 64;
@@ -8789,6 +8862,7 @@ function createPhotoEditorState(photo) {
     crop: getDefaultPhotoEditorCropState(),
     blur: getDefaultPhotoEditorBlurState(),
     curve: getDefaultPhotoEditorCurveState(),
+    digicam: PhotoEditorDigicam.getDefaultState(),
     autoEnhance: getDefaultPhotoEditorAutoEnhanceState(),
     textOverlay: getDefaultPhotoEditorTextState(),
     textOverlays: [],
@@ -8856,6 +8930,7 @@ function capturePhotoEditorHistorySnapshot() {
     crop: normalizePhotoEditorCropState(photoEditorState.crop),
     blur: normalizePhotoEditorBlurState(photoEditorState.blur),
     curve: normalizePhotoEditorCurveState(photoEditorState.curve),
+    digicam: PhotoEditorDigicam.normalizeState(photoEditorState.digicam),
     autoEnhance: normalizePhotoEditorAutoEnhanceState(
       photoEditorState.autoEnhance
     ),
@@ -8933,6 +9008,7 @@ function applyPhotoEditorHistorySnapshotData(snapshot) {
   photoEditorState.crop = normalizePhotoEditorCropState(snapshot.crop);
   photoEditorState.blur = normalizePhotoEditorBlurState(snapshot.blur);
   photoEditorState.curve = normalizePhotoEditorCurveState(snapshot.curve);
+  photoEditorState.digicam = PhotoEditorDigicam.normalizeState(snapshot.digicam);
   photoEditorState.autoEnhance = normalizePhotoEditorAutoEnhanceState(
     snapshot.autoEnhance
   );
@@ -12661,6 +12737,7 @@ function syncPhotoEditorUi() {
   syncPhotoEditorExportControls();
   syncPhotoEditorBlurControls();
   syncPhotoEditorCurveControls();
+  syncPhotoEditorDigicamControls();
   syncPhotoEditorMaskToolUi();
   syncPhotoEditorCompareControl();
   syncPhotoEditorOverlayControls();
@@ -16426,6 +16503,7 @@ function getPhotoEditorRenderPayload({
     curve: normalizePhotoEditorCurveState(photoEditorState.curve),
     crop: normalizePhotoEditorCropState(photoEditorState.crop),
     blur: normalizePhotoEditorBlurState(photoEditorState.blur),
+    digicam: getPhotoEditorDigicamRenderPayload(),
     textOverlays: clonePhotoEditorPlainValue(
       getPhotoEditorTextCollectionFromState().textOverlays
     ),
@@ -16695,6 +16773,13 @@ function applyPhotoEditorEffectsToCanvas(
     outputSize.height,
     photoEditorState.blur,
     sourceRect,
+    { isInteractivePreview }
+  );
+  PhotoEditorDigicam.applyToCanvas(
+    ctx,
+    outputSize.width,
+    outputSize.height,
+    getPhotoEditorDigicamRenderPayload(),
     { isInteractivePreview }
   );
   applyPhotoEditorMasksToCanvas(
@@ -17243,6 +17328,159 @@ function resetPhotoEditorCurve() {
   commitPhotoEditorHistoryMutation();
 }
 
+// What the digicam stage needs to draw: the state, the burned-in date text and a
+// seed that keeps the grain of one photo the same between preview and save.
+function getPhotoEditorDigicamRenderPayload() {
+  const digicam = PhotoEditorDigicam.normalizeState(photoEditorState?.digicam);
+
+  if (!PhotoEditorDigicam.isActive(digicam)) {
+    return null;
+  }
+
+  const photo = photoEditorState?.sourcePhoto || {};
+  const imageSize = photoEditorState?.sourceImage
+    ? getPhotoEditorImageSize(photoEditorState.sourceImage)
+    : { width: 0, height: 0 };
+
+  return {
+    ...digicam,
+    dateText: digicam.dateOn
+      ? PhotoEditorDigicam.formatDateText(
+        photo.takenAtTimestamp,
+        digicam.dateFormat
+      )
+      : '',
+    seed: PhotoEditorDigicam.fnv1a(
+      `${photo.id ?? ''}\n${photo.takenAtTimestamp ?? ''}\n${imageSize.width}x${imageSize.height}`
+    ),
+  };
+}
+
+function renderPhotoEditorDigicamButtons() {
+  if (!photoEditorDigicamPresetList || photoEditorDigicamPresetList.dataset.initialized) {
+    return;
+  }
+
+  photoEditorDigicamPresetList.innerHTML = '';
+
+  for (const [group, groupLabel] of Object.entries(PHOTO_EDITOR_DIGICAM_GROUP_LABELS)) {
+    const title = document.createElement('p');
+    title.className = 'photo-editor-digicam-group-title';
+    title.textContent = groupLabel;
+    photoEditorDigicamPresetList.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'photo-editor-preset-grid';
+
+    for (const preset of PhotoEditorDigicam.PRESETS.filter((item) => item.group === group)) {
+      const labels = PHOTO_EDITOR_DIGICAM_LABELS[preset.id];
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'photo-editor-preset-button photo-editor-digicam-button';
+      button.dataset.photoEditorDigicam = preset.id;
+      button.setAttribute('aria-pressed', 'false');
+      button.textContent = labels?.label || preset.id;
+      button.title = labels?.note || '';
+      button.addEventListener('click', () => {
+        applyPhotoEditorDigicamPreset(preset.id);
+      });
+      grid.appendChild(button);
+    }
+
+    photoEditorDigicamPresetList.appendChild(grid);
+  }
+
+  photoEditorDigicamPresetList.dataset.initialized = 'true';
+}
+
+function syncPhotoEditorDigicamControls() {
+  const digicam = PhotoEditorDigicam.normalizeState(photoEditorState?.digicam);
+
+  for (const button of photoEditorDigicamPresetList?.querySelectorAll(
+    '[data-photo-editor-digicam]'
+  ) || []) {
+    const isActive = button.dataset.photoEditorDigicam === digicam.preset;
+    button.classList.toggle('is-active', isActive);
+    button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  }
+
+  if (photoEditorDigicamStrengthInput) {
+    photoEditorDigicamStrengthInput.value = String(digicam.strength);
+  }
+
+  if (photoEditorDigicamStrengthValue) {
+    photoEditorDigicamStrengthValue.textContent = String(digicam.strength);
+  }
+
+  if (photoEditorDigicamDateToggle) {
+    photoEditorDigicamDateToggle.classList.toggle('is-active', digicam.dateOn);
+    photoEditorDigicamDateToggle.setAttribute(
+      'aria-pressed',
+      digicam.dateOn ? 'true' : 'false'
+    );
+  }
+
+  if (photoEditorDigicamDateFormatSelect) {
+    photoEditorDigicamDateFormatSelect.value = digicam.dateFormat;
+    photoEditorDigicamDateFormatSelect.disabled = !digicam.dateOn;
+  }
+
+  if (photoEditorDigicamNote) {
+    photoEditorDigicamNote.textContent = digicam.preset
+      ? PHOTO_EDITOR_DIGICAM_LABELS[digicam.preset]?.note || ''
+      : 'フィルターを選ぶと、昔のデジカメで撮ったような色と質感になります。';
+  }
+}
+
+function updatePhotoEditorDigicamState(nextState, { interactive = false } = {}) {
+  if (!photoEditorState) {
+    return;
+  }
+
+  if (photoEditorState.draftMask || photoEditorState.maskTool !== 'none') {
+    cancelPhotoEditorPendingMask();
+  }
+
+  beginPhotoEditorHistoryMutation();
+  photoEditorState.digicam = PhotoEditorDigicam.normalizeState({
+    ...PhotoEditorDigicam.normalizeState(photoEditorState.digicam),
+    ...nextState,
+  });
+  syncPhotoEditorDigicamControls();
+
+  if (interactive) {
+    schedulePhotoEditorRender({
+      debounceMs: PHOTO_EDITOR_INTERACTIVE_PREVIEW_DEBOUNCE_MS,
+      interactive: true,
+    });
+    schedulePhotoEditorHistoryCommit();
+    return;
+  }
+
+  schedulePhotoEditorRender();
+  commitPhotoEditorHistoryMutation();
+}
+
+function applyPhotoEditorDigicamPreset(presetId) {
+  if (!photoEditorState) {
+    return;
+  }
+
+  const current = PhotoEditorDigicam.normalizeState(photoEditorState.digicam);
+  // Pressing the selected filter again turns the look off.
+  const preset = current.preset === presetId ? '' : presetId;
+  updatePhotoEditorDigicamState({ preset });
+  setPhotoEditorStatus(
+    preset
+      ? `平成デジカメを適用しました: ${PHOTO_EDITOR_DIGICAM_LABELS[preset]?.label || preset}`
+      : '平成デジカメを解除しました'
+  );
+}
+
+function resetPhotoEditorDigicam() {
+  updatePhotoEditorDigicamState(PhotoEditorDigicam.getDefaultState());
+}
+
 function resetPhotoEditorAll() {
   if (!photoEditorState) {
     return;
@@ -17264,6 +17502,7 @@ function resetPhotoEditorAll() {
   photoEditorState.snapGuide = null;
   photoEditorState.blur = getDefaultPhotoEditorBlurState();
   photoEditorState.curve = getDefaultPhotoEditorCurveState();
+  photoEditorState.digicam = PhotoEditorDigicam.getDefaultState();
   photoEditorState.masks = [];
   photoEditorState.maskTool = 'none';
   photoEditorState.maskShape = 'rect';
@@ -18551,6 +18790,7 @@ function getPhotoEditorPreviewMaxEdge() {
       dragMode === 'mask' ||
       dragMode.startsWith('blur-') ||
       Number(photoEditorState?.blur?.amount) > 0 ||
+      PhotoEditorDigicam.isActive(photoEditorState?.digicam) ||
       Boolean(photoEditorState?.draftMask) ||
       (Array.isArray(photoEditorState?.masks) && photoEditorState.masks.length > 0)
     );
@@ -23016,6 +23256,7 @@ function initializePhotoEditorUi() {
   photoEditorTextRecentFonts = loadPhotoEditorRecentTextFonts();
   renderPhotoEditorTextFontOptions();
   renderPhotoEditorPresetButtons();
+  renderPhotoEditorDigicamButtons();
   void refreshPhotoEditorOverlayAssets({ silent: true });
 
   if (photoEditorCropPresetList && !photoEditorCropPresetList.dataset.initialized) {
@@ -27708,6 +27949,29 @@ function bindPhotoAndEditModalControls() {
     resetPhotoEditorAdjustments();
   });
 
+  photoEditorDigicamResetButton?.addEventListener('click', () => {
+    resetPhotoEditorDigicam();
+  });
+  photoEditorDigicamStrengthInput?.addEventListener('input', () => {
+    updatePhotoEditorDigicamState(
+      { strength: Number(photoEditorDigicamStrengthInput.value) },
+      { interactive: true }
+    );
+  });
+  photoEditorDigicamStrengthInput?.addEventListener('change', () => {
+    finishPhotoEditorInteractivePreview();
+  });
+  photoEditorDigicamDateToggle?.addEventListener('click', () => {
+    updatePhotoEditorDigicamState({
+      dateOn: !PhotoEditorDigicam.normalizeState(photoEditorState?.digicam).dateOn,
+    });
+  });
+  photoEditorDigicamDateFormatSelect?.addEventListener('change', () => {
+    updatePhotoEditorDigicamState({
+      dateFormat: photoEditorDigicamDateFormatSelect.value,
+    });
+  });
+
   photoEditorAdjustmentTargetSelect?.addEventListener('change', () => {
     updatePhotoEditorAdjustmentTarget(photoEditorAdjustmentTargetSelect.value);
   });
@@ -28912,6 +29176,7 @@ function initializeRendererUi() {
   ensureSettingsUiSkinSection();
   appendUiSkinStylesheetLink('world-card-stylesheet', './world-cards.css');
   appendUiSkinStylesheetLink('whats-new-stylesheet', './whats-new.css');
+  appendUiSkinStylesheetLink('photo-editor-digicam-stylesheet', './photo-editor-digicam.css');
   appendUiSkinStylesheetLink('mcp-settings-stylesheet', './mcp-settings.css');
   ensureSettingsMcpSection();
   initializeUiSkin();

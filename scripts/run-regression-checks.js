@@ -17,6 +17,7 @@ const SUITES = {
     { name: 'smoke:coordinates', args: ['--skip-screenshots'] },
     { name: 'smoke:mask-brush', args: ['--skip-screenshots'] },
     { name: 'smoke:presets' },
+    { name: 'smoke:digicam' },
   ],
   data: [
     { name: 'smoke:data' }, { name: 'smoke:backup-validation' },

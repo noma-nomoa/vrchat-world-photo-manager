@@ -1,0 +1,46 @@
+/* Heisei digicam section of the photo editor (all designs).
+   New designs already colour chosen buttons through ui-skin-common.css, so the
+   chosen state below is for the legacy design only. Colours fall back from the
+   new-design variables to the legacy ones. */
+
+.photo-editor-digicam-presets {
+  display: grid;
+  gap: 8px;
+}
+
+.photo-editor-digicam-group-title {
+  margin: 4px 0 0;
+  color: var(--skin-ink-faint, var(--text-2));
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.photo-editor-digicam-presets .photo-editor-digicam-group-title:first-child {
+  margin-top: 0;
+}
+
+body:not([data-ui]) .photo-editor-digicam-button.is-active {
+  border-color: var(--accent-soft-line);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.photo-editor-digicam-date-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.photo-editor-digicam-date-row .photo-editor-select-field select:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.photo-editor-digicam-note {
+  margin: 10px 0 0;
+  color: var(--skin-ink-faint, var(--text-2));
+  font-size: 12px;
+  line-height: 1.6;
+}

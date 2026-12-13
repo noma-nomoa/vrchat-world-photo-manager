@@ -332,6 +332,37 @@
 
       '✨ 自動補正': '✨ Smart Auto',
       '学習補正': 'Learned Auto',
+      '平成デジカメ': 'Heisei Digicam',
+      '平成デジカメをリセット': 'Reset Heisei Digicam',
+      'フィルターの強さ': 'Filter strength',
+      '日付を入れる': 'Add date',
+      '日付の形': 'Date format',
+      'フィルターを選ぶと、昔のデジカメで撮ったような色と質感になります。': 'Pick a filter to give the photo the colors and texture of an old digital camera.',
+      '平成デジカメを解除しました': 'Heisei Digicam removed',
+      '場面': 'Scenes',
+      '色づくり': 'Color styles',
+      '夜フラッシュ': 'Night Flash',
+      '2016 ピンク': '2016 Pink',
+      '昼の CCD': 'Daylight CCD',
+      'VGA ケータイ': 'VGA Flip Phone',
+      '部屋あかり': 'Room Light',
+      'みどり澄みカラー': 'Clear Greens',
+      'あったか黄色': 'Warm Yellow',
+      '肌きれいオート': 'Smooth Skin Auto',
+      '青みシャープ': 'Cool Sharp',
+      '深い青空': 'Deep Blue Sky',
+      '水彩ノイズ消し': 'Watercolor Denoise',
+      '正面から光を当てた夜の 1 枚。手前は白く飛び、背景は青黒く沈む。': 'A night shot lit from the front. The foreground blows out white and the background sinks into blue-black.',
+      '彩度を抑えて黒を浮かせた、ピンク寄りの淡い色。2016 年ごろの SNS の色味。': 'Soft pinkish colors with muted saturation and lifted blacks, like social media photos around 2016.',
+      '色が濃く、明るい所はあっさり飛ぶ。輪郭に白いふちが出る、昼間のオート撮影。': 'A daytime auto shot with deep colors, highlights that clip easily and white halos along edges.',
+      '640×480 相当まで落とした、ガラケーのカメラの画質。黄緑にかぶり、ブロック状に崩れる。': 'Flip phone camera quality at about 640×480, with a yellow-green cast and blocky compression.',
+      '電球の下でオートのまま撮った、オレンジにかぶった 1 枚。暗くてざらつき、少しぶれる。': 'An auto shot under a light bulb with an orange cast. Dark, grainy and slightly shaky.',
+      '緑と青空が濃く澄み、肌はほんのり赤み。暗い所でもノイズが少ない。': 'Rich, clear greens and blue skies with slightly rosy skin. Little noise even in dark areas.',
+      '全体が黄色く暖かく、赤と黄色が濃い。白は少しクリーム色で、階調はやや眠い。': 'Warm and yellow overall with strong reds and yellows. Whites turn creamy and tones look a little flat.',
+      '明るめで、肌がなめらかで血色よく、赤がきれい。全体のクセは少ない。': 'Bright, with smooth healthy skin and clean reds. Few quirks overall.',
+      '青く冷たい色で、くっきり硬い。輪郭が強く、コントラストが高い。': 'Cold bluish colors that look crisp and hard, with strong edges and high contrast.',
+      '空や水の青が深く沈み、それ以外は素直。すっきりした抜けのよい色。': 'Deep blues in sky and water, with everything else kept natural. Clean, open colors.',
+      '暗い所のざらつきを消しすぎて、細かい所が水彩画のように塗りつぶされる。そのぶん輪郭は強い。': 'Noise reduction goes too far, painting fine detail over like a watercolor while edges stay strong.',
       '投稿クリア': 'Post Clear',
       '自然クリア': 'Natural Clear',
       '夜景強調': 'Night Boost',
@@ -1066,6 +1097,37 @@
 
       '✨ 自動補正': '✨ 스마트 자동',
       '学習補正': '학습 보정',
+      '平成デジカメ': '헤이세이 디카',
+      '平成デジカメをリセット': '헤이세이 디카 초기화',
+      'フィルターの強さ': '필터 강도',
+      '日付を入れる': '날짜 넣기',
+      '日付の形': '날짜 형식',
+      'フィルターを選ぶと、昔のデジカメで撮ったような色と質感になります。': '필터를 고르면 옛날 디지털카메라로 찍은 듯한 색감과 질감이 됩니다.',
+      '平成デジカメを解除しました': '헤이세이 디카를 해제했습니다',
+      '場面': '장면',
+      '色づくり': '색감',
+      '夜フラッシュ': '밤 플래시',
+      '2016 ピンク': '2016 핑크',
+      '昼の CCD': '낮의 CCD',
+      'VGA ケータイ': 'VGA 폴더폰',
+      '部屋あかり': '실내 조명',
+      'みどり澄みカラー': '맑은 초록',
+      'あったか黄色': '따뜻한 노랑',
+      '肌きれいオート': '고운 피부 자동',
+      '青みシャープ': '푸른 샤프',
+      '深い青空': '깊은 파란 하늘',
+      '水彩ノイズ消し': '수채화 노이즈 제거',
+      '正面から光を当てた夜の 1 枚。手前は白く飛び、背景は青黒く沈む。': '정면에서 빛을 비춘 밤 사진. 앞쪽은 하얗게 날아가고 배경은 검푸르게 가라앉습니다.',
+      '彩度を抑えて黒を浮かせた、ピンク寄りの淡い色。2016 年ごろの SNS の色味。': '채도를 낮추고 검은색을 띄운 핑크빛의 옅은 색. 2016년 무렵 SNS의 색감입니다.',
+      '色が濃く、明るい所はあっさり飛ぶ。輪郭に白いふちが出る、昼間のオート撮影。': '색이 진하고 밝은 곳은 쉽게 날아갑니다. 윤곽에 하얀 테두리가 생기는 낮의 자동 촬영입니다.',
+      '640×480 相当まで落とした、ガラケーのカメラの画質。黄緑にかぶり、ブロック状に崩れる。': '640×480 정도로 낮춘 폴더폰 카메라 화질. 연두색이 끼고 블록 모양으로 깨집니다.',
+      '電球の下でオートのまま撮った、オレンジにかぶった 1 枚。暗くてざらつき、少しぶれる。': '전구 아래에서 자동으로 찍어 주황빛이 낀 사진. 어둡고 거칠며 조금 흔들립니다.',
+      '緑と青空が濃く澄み、肌はほんのり赤み。暗い所でもノイズが少ない。': '초록과 파란 하늘이 진하고 맑으며 피부는 살짝 붉습니다. 어두운 곳에서도 노이즈가 적습니다.',
+      '全体が黄色く暖かく、赤と黄色が濃い。白は少しクリーム色で、階調はやや眠い。': '전체가 노랗고 따뜻하며 빨강과 노랑이 진합니다. 흰색은 살짝 크림색이고 계조는 조금 밋밋합니다.',
+      '明るめで、肌がなめらかで血色よく、赤がきれい。全体のクセは少ない。': '밝은 편이고 피부가 매끄럽고 혈색이 좋으며 빨강이 예쁩니다. 전체적인 개성은 적습니다.',
+      '青く冷たい色で、くっきり硬い。輪郭が強く、コントラストが高い。': '푸르고 차가운 색으로 또렷하고 단단합니다. 윤곽이 강하고 대비가 높습니다.',
+      '空や水の青が深く沈み、それ以外は素直。すっきりした抜けのよい色。': '하늘과 물의 파랑이 깊게 가라앉고 나머지는 자연스럽습니다. 깔끔하고 시원한 색입니다.',
+      '暗い所のざらつきを消しすぎて、細かい所が水彩画のように塗りつぶされる。そのぶん輪郭は強い。': '어두운 곳의 거친 느낌을 너무 지워 세부가 수채화처럼 뭉개집니다. 그만큼 윤곽은 강합니다.',
       '投稿クリア': '게시용 선명',
       '自然クリア': '자연 선명',
       '夜景強調': '야경 강조',
@@ -1682,6 +1744,13 @@
       return language === 'ko'
         ? `프리셋 적용 완료: ${translateText(match[1], language)}`
         : `Preset applied: ${translateText(match[1], language)}`;
+    }
+
+    match = core.match(/^平成デジカメを適用しました: (.+)$/);
+    if (match) {
+      return language === 'ko'
+        ? `헤이세이 디카 적용 완료: ${translateText(match[1], language)}`
+        : `Heisei Digicam applied: ${translateText(match[1], language)}`;
     }
 
     match = core.match(/^背景透過PNGを保存しました: (.+)$/);
