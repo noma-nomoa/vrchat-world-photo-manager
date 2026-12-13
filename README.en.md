@@ -63,6 +63,7 @@ In addition to photo management by date and world, it includes image adjustments
 - Use smart auto correction, learned correction, and correction strength
 - Edit RGB / HSV tone curves with histogram display
 - Apply presets and save user presets
+- "Heisei Digicam" for an old digital camera or flip phone look (11 filters, adjustable strength, and a date stamp from the shooting date)
 - Add transparent images as image overlays
 - Manage, delete, and arrange multiple overlay layers
 - Adjust opacity, blend mode, target area, layer order, and size
@@ -128,7 +129,16 @@ In addition to photo management by date and world, it includes image adjustments
 - Create backups
 - Restore from backups
 - Export CSV / JSON
+- Export the world list as CSV (world name, URL, author name, author URL, World ID, photo count, and last shot date)
 - In-app uninstall flow
+
+### AI Integration (MCP)
+
+- Search and summarize your photo and world information from AI clients such as Claude
+- Off by default. Turn it on in Settings > AI integration (MCP); it accepts connections from the same PC only while the app is running
+- Copy the connection command for Claude Code (a token issued by the app is required to connect)
+- Photo images, file names, and file locations are not shared with the AI
+- Only when you allow it, the AI can change favorites, memos, and labels. It cannot delete photos or change world names, authors, or descriptions
 
 ## Use Cases
 
@@ -186,6 +196,7 @@ WorldShot Log supports update checks through GitHub Releases.
 - AI subject selection runs on your PC. External access is used only when downloading additional model files.
 - Downloaded AI models and image overlay assets are stored in app-managed folders and can be deleted from inside the app.
 - Backups and CSV / JSON exports are saved to locations selected by the user.
+- AI integration (MCP) is off by default. When it is on, anything passed to the AI (world names, authors, descriptions, memos, labels, shooting dates, and so on) is sent to that AI service. Photo images, file names, and file locations are not shared.
 - If you choose to delete app data during uninstall, saved app data is removed.
 
 ## Data Locations

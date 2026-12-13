@@ -22,6 +22,7 @@ const RUNTIME_FILES = [
   'src/photo-import-service.js', 'src/concurrency.js',
   'src/ai-subject-model-catalog.js', 'src/ai-subject-model-store.js',
   'src/photo-editor-image-resources.js', 'src/thumbnail-store.js',
+  'src/mcp-protocol.js', 'src/mcp-http-server.js', 'src/mcp-tools.js', 'src/mcp-library-query.js',
 ];
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const sha256 = value => createHash('sha256').update(value).digest('hex');
