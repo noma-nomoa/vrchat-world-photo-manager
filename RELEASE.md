@@ -353,15 +353,21 @@ GitHub Release に配布物があっても、更新サービスが古いキャ�
 
 ## 12. 現在の公開版
 
-2026年11月13日（UTC）に GitHub Releases API と自動更新サービスで確認した公開版:
+2026年12月13日（UTC）に GitHub Releases API と自動更新サービスで確認した公開版:
 
-- [v3.0.1](https://github.com/noma-nomoa/vrchat-world-photo-manager/releases/tag/v3.0.1)
+- [v3.1.0](https://github.com/noma-nomoa/vrchat-world-photo-manager/releases/tag/v3.1.0)
 
 対応する変更点ファイル:
 
-- `release-notes/v3.0.1.md`
+- `release-notes/v3.1.0.md`
 
-v3.0.1 は、v3.0.0 の公開から数時間後に出した修正版です。ノワール・チョコミント・ソーダで、お気に入りの星と選択のチェックが見えなくなる問題を修正しました。全体回帰20項目、新規導入・Setup上書き・Squirrel更新の3経路（[Actions の実行記録](https://github.com/noma-nomoa/vrchat-world-photo-manager/actions/runs/43451044543)。配布版の機能確認 `smoke:packaged` もこの中で実行）が成功しています。v3.0.0 と v2.5.4 のどちらからも v3.0.1 が配信され、v3.0.1 自身では更新なし（HTTP 204）になることも確認済みです。
+v3.1.0 は、AI 連携（MCP）・ワールド一覧CSV・画像編集の「平成デジカメ」を追加した版です。全体回帰22項目、配布版の機能確認（`smoke:packaged`）、新規導入・Setup上書き・Squirrel更新の3経路（[Actions の実行記録](https://github.com/noma-nomoa/vrchat-world-photo-manager/actions/runs/49097185931)）が成功しています。v3.0.1 と v3.0.0 のどちらからも v3.1.0 が配信され、v3.1.0 自身では更新なし（HTTP 204）になることも確認済みです。
+
+v3.1.0 の公開で分かったこと:
+
+- `smoke:packaged` は、`scripts/smoke-packaged-app.js` の `RUNTIME_FILES` に書いたファイルだけを、配布物とソースで照合します。新しい `src/` のファイルを足したら、ここにも足します（v3.1.0 で MCP の4ファイルを追加）。
+
+ひとつ前の v3.0.1（`release-notes/v3.0.1.md`）は、v3.0.0 の公開から数時間後に出した修正版です。ノワール・チョコミント・ソーダで、お気に入りの星と選択のチェックが見えなくなる問題を修正しました。全体回帰20項目、新規導入・Setup上書き・Squirrel更新の3経路（[Actions の実行記録](https://github.com/noma-nomoa/vrchat-world-photo-manager/actions/runs/43451044543)。配布版の機能確認 `smoke:packaged` もこの中で実行）が成功しています。v3.0.0 と v2.5.4 のどちらからも v3.0.1 が配信され、v3.0.1 自身では更新なし（HTTP 204）になることも確認済みです。
 
 v3.0.1 の公開で分かったこと:
 
