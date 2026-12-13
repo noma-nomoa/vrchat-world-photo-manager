@@ -1,0 +1,57 @@
+/* Settings > AI integration (MCP). Shared by every design: colours come from
+   the surrounding text (currentColor) so the legacy design and the new ones
+   keep their own palettes. Buttons and the on/off group reuse the existing
+   settings parts. */
+
+.settings-mcp-section .settings-mcp-option-group {
+  margin-top: 10px;
+}
+
+.settings-mcp-status {
+  margin-top: 10px;
+}
+
+.settings-mcp-command-block {
+  margin-top: 10px;
+}
+
+.settings-mcp-command-block[hidden] {
+  display: none;
+}
+
+.settings-mcp-command {
+  display: block;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: var(--skin-radius, 8px);
+  font-family: Consolas, 'Cascadia Mono', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.settings-mcp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.settings-mcp-actions .small-action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.settings-mcp-write-block {
+  margin-top: 12px;
+}
+
+.settings-mcp-write-block[hidden] {
+  display: none;
+}
+
+.settings-mcp-write-block .settings-mcp-option-group {
+  margin-top: 6px;
+}

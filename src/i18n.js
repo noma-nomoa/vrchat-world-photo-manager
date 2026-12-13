@@ -476,6 +476,55 @@
       'ワールドのサムネイルの取得が完了しました': 'World thumbnails fetched',
       'すべてのワールドのサムネイルは保存済みです':
         'Every world already has a saved thumbnail',
+      'ワールド一覧CSV': 'World list CSV',
+      'ワールド名・URL・作者をCSVで書き出し':
+        'Export world names, URLs and authors as CSV',
+      'ワールド一覧を書き出しています...': 'Exporting the world list...',
+      'ワールド一覧をCSVで書き出しました': 'World list exported as CSV',
+      'AI 連携（MCP）':
+        'AI integration (MCP)',
+      'Claude などの AI クライアントから、写真とワールドの情報を検索できます。AI に渡した内容は、その AI サービスに送られます。':
+        'Lets AI clients such as Claude search your photo and world information. Anything passed to the AI is sent to that AI service.',
+      'オフ':
+        'Off',
+      'オン':
+        'On',
+      '停止中':
+        'Stopped',
+      'ポートが使われているため開始できません':
+        'Could not start because the port is in use',
+      'AI 連携を開始できませんでした':
+        'Could not start AI integration',
+      'AI 連携の状態を読み込めませんでした':
+        'Could not load the AI integration status',
+      'Claude Code に登録するコマンド（トークンは伏せて表示）':
+        'Command to register in Claude Code (token hidden)',
+      '接続コマンドをコピー':
+        'Copy connection command',
+      'トークンを作り直す':
+        'Regenerate token',
+      'アプリを起動している間だけ使えます。写真の画像とファイルの場所は渡しません。':
+        'Works only while the app is running. Photo images and file locations are not shared.',
+      '接続コマンドをコピーしました':
+        'Connection command copied',
+      'コピーできませんでした':
+        'Could not copy',
+      'AI 連携を有効にするとコピーできます':
+        'Turn on AI integration to copy the command',
+      '今のトークンはすぐに使えなくなります。AI クライアントには、新しい接続コマンドを登録し直してください。続行しますか？':
+        'The current token stops working at once. Register the new connection command in your AI client again. Continue?',
+      '作り直す':
+        'Regenerate',
+      'トークンを作り直しました':
+        'Token regenerated',
+      'メモ・ラベル・お気に入りの変更を許可する':
+        'Allow changes to memos, labels, and favorites',
+      '許可しない':
+        'Do not allow',
+      '許可する':
+        'Allow',
+      '写真の削除はできません。許可を変えたあとは、AI クライアント側で接続し直してください。':
+        'Photos cannot be deleted. After changing this, reconnect from your AI client.',
       '別の処理中です。完了してから実行してください':
         'Another task is running. Try again when it finishes.',
       '背景': 'Background',
@@ -1161,6 +1210,55 @@
       'ワールドのサムネイルの取得が完了しました': '월드 썸네일 가져오기 완료',
       'すべてのワールドのサムネイルは保存済みです':
         '모든 월드의 썸네일이 이미 저장되어 있습니다',
+      'ワールド一覧CSV': '월드 목록 CSV',
+      'ワールド名・URL・作者をCSVで書き出し':
+        '월드 이름·URL·제작자를 CSV로 내보내기',
+      'ワールド一覧を書き出しています...': '월드 목록을 내보내는 중...',
+      'ワールド一覧をCSVで書き出しました': '월드 목록을 CSV로 내보냈습니다',
+      'AI 連携（MCP）':
+        'AI 연동 (MCP)',
+      'Claude などの AI クライアントから、写真とワールドの情報を検索できます。AI に渡した内容は、その AI サービスに送られます。':
+        'Claude 같은 AI 클라이언트에서 사진과 월드 정보를 검색할 수 있습니다. AI에 전달된 내용은 해당 AI 서비스로 전송됩니다.',
+      'オフ':
+        '끄기',
+      'オン':
+        '켜기',
+      '停止中':
+        '중지됨',
+      'ポートが使われているため開始できません':
+        '포트가 사용 중이어서 시작할 수 없습니다',
+      'AI 連携を開始できませんでした':
+        'AI 연동을 시작할 수 없습니다',
+      'AI 連携の状態を読み込めませんでした':
+        'AI 연동 상태를 불러올 수 없습니다',
+      'Claude Code に登録するコマンド（トークンは伏せて表示）':
+        'Claude Code에 등록할 명령 (토큰은 가려서 표시)',
+      '接続コマンドをコピー':
+        '연결 명령 복사',
+      'トークンを作り直す':
+        '토큰 다시 만들기',
+      'アプリを起動している間だけ使えます。写真の画像とファイルの場所は渡しません。':
+        '앱이 실행 중일 때만 사용할 수 있습니다. 사진 이미지와 파일 위치는 전달하지 않습니다.',
+      '接続コマンドをコピーしました':
+        '연결 명령을 복사했습니다',
+      'コピーできませんでした':
+        '복사할 수 없습니다',
+      'AI 連携を有効にするとコピーできます':
+        'AI 연동을 켜면 복사할 수 있습니다',
+      '今のトークンはすぐに使えなくなります。AI クライアントには、新しい接続コマンドを登録し直してください。続行しますか？':
+        '현재 토큰은 바로 사용할 수 없게 됩니다. AI 클라이언트에 새 연결 명령을 다시 등록하세요. 계속할까요?',
+      '作り直す':
+        '다시 만들기',
+      'トークンを作り直しました':
+        '토큰을 다시 만들었습니다',
+      'メモ・ラベル・お気に入りの変更を許可する':
+        '메모·라벨·즐겨찾기 변경 허용',
+      '許可しない':
+        '허용 안 함',
+      '許可する':
+        '허용',
+      '写真の削除はできません。許可を変えたあとは、AI クライアント側で接続し直してください。':
+        '사진은 삭제할 수 없습니다. 이 설정을 바꾼 뒤에는 AI 클라이언트에서 다시 연결하세요.',
       '別の処理中です。完了してから実行してください':
         '다른 작업이 진행 중입니다. 완료된 후 실행해 주세요',
       '背景': '배경',
@@ -1449,6 +1547,32 @@
       return language === 'ko'
         ? `월드 썸네일: 저장 ${match[1]}건 / 실패 ${match[2]}건 / 이미지 없음 ${match[3]}건`
         : `World thumbnails: ${match[1]} saved / ${match[2]} failed / ${match[3]} without an image`;
+    }
+
+    match = core.match(/^待ち受け中: (.*)$/);
+    if (match) {
+      return language === 'ko' ? `대기 중: ${match[1]}` : `Listening: ${match[1]}`;
+    }
+
+    match = core.match(/^AI 連携の状態を読み込めませんでした: (.*)$/);
+    if (match) {
+      return language === 'ko'
+        ? `AI 연동 상태를 불러올 수 없습니다: ${match[1]}`
+        : `Could not load the AI integration status: ${match[1]}`;
+    }
+
+    match = core.match(/^ワールド一覧CSV: (.*) \/ ワールド (\d+)件$/);
+    if (match) {
+      return language === 'ko'
+        ? `월드 목록 CSV: ${match[1]} / 월드 ${match[2]}건`
+        : `World list CSV: ${match[1]} / ${formatEnglishCount(match[2], 'world')}`;
+    }
+
+    match = core.match(/^ワールド一覧の書き出しに失敗しました: (.*)$/);
+    if (match) {
+      return language === 'ko'
+        ? `월드 목록 내보내기에 실패했습니다: ${match[1]}`
+        : `Could not export the world list: ${match[1]}`;
     }
 
     match = core.match(/^ワールドのサムネイル取得に失敗しました: (.*)$/);

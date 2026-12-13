@@ -22,7 +22,7 @@ const SUITES = {
     { name: 'smoke:data' }, { name: 'smoke:backup-validation' },
     { name: 'smoke:backup-restore' }, { name: 'smoke:world-identity' },
   ],
-  application: [{ name: 'smoke:app-update' }],
+  application: [{ name: 'smoke:app-update' }, { name: 'smoke:mcp-server' }],
 };
 
 async function main() {

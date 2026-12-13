@@ -48,6 +48,13 @@ contextBridge.exposeInMainWorld('electronAPI', {
   restoreAppDataBackup: () => ipcRenderer.invoke('restore-app-data-backup'),
   exportPhotoCatalog: (format) =>
     ipcRenderer.invoke('export-photo-catalog', { format }),
+  exportWorldCatalog: () => ipcRenderer.invoke('export-world-catalog'),
+  getMcpSettings: () => ipcRenderer.invoke('get-mcp-settings'),
+  updateMcpSettings: (settings) =>
+    ipcRenderer.invoke('update-mcp-settings', settings),
+  regenerateMcpToken: () => ipcRenderer.invoke('regenerate-mcp-token'),
+  copyMcpConnectionCommand: () =>
+    ipcRenderer.invoke('copy-mcp-connection-command'),
   uninstallApp: () => ipcRenderer.invoke('uninstall-app'),
   uninstallAppAndDeleteData: () =>
     ipcRenderer.invoke('uninstall-app-and-delete-data'),
@@ -185,6 +192,21 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
     return () => {
       ipcRenderer.removeListener('world-metadata-updated', wrappedListener);
+    };
+  },
+  onMcpDataChanged: (listener) => {
+    if (typeof listener !== 'function') {
+      return () => {};
+    }
+
+    const wrappedListener = (_event, payload) => {
+      listener(payload);
+    };
+
+    ipcRenderer.on('mcp-data-changed', wrappedListener);
+
+    return () => {
+      ipcRenderer.removeListener('mcp-data-changed', wrappedListener);
     };
   },
   onAppUpdateStatus: (listener) => {

@@ -686,6 +686,9 @@ const exportPhotoCatalogCsvButton = document.getElementById(
 const exportPhotoCatalogJsonButton = document.getElementById(
   'export-photo-catalog-json-btn'
 );
+const exportWorldCatalogCsvButton = document.getElementById(
+  'export-world-catalog-csv-btn'
+);
 const settingsUninstallLaunchButton = document.getElementById(
   'settings-uninstall-launch-btn'
 );
@@ -841,6 +844,8 @@ let settingsOverviewSection = null;
 let settingsOverviewGrid = null;
 let settingsBackgroundSection = null;
 let settingsUiSkinSection = null;
+let settingsMcpSection = null;
+let settingsMcpElements = null;
 let settingsUiSkinOptionButtons = [];
 let whatsNewModal = null;
 let whatsNewElements = null;
@@ -2647,6 +2652,293 @@ function ensureSettingsUiSkinSection() {
 
   syncUiSkinOptionButtons(readSavedUiSkin());
   return settingsUiSkinSection;
+}
+
+// ---------- AI integration (MCP) ----------
+// The main process owns the server and the access token. This section only
+// shows the state, switches it, and asks the main process to copy the
+// connection command; the token itself never reaches the page.
+function createSettingsMcpOptionGroup(datasetKey, options, onSelect) {
+  const group = document.createElement('div');
+  group.className = 'settings-font-option-group settings-mcp-option-group';
+
+  options.forEach(([value, label]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'settings-font-option-button';
+    button.dataset[datasetKey] = value;
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      onSelect(value === 'on');
+    });
+    group.appendChild(button);
+  });
+
+  return group;
+}
+
+// Favorites, memos or labels changed by an AI client. Only photos this page
+// already shows are updated, through the same path as a batch favorite
+// change; the photo details are redrawn only when they show a changed photo,
+// so a memo being typed for another photo is kept.
+function applyMcpPhotoChanges(payload) {
+  const changedPhotos = (Array.isArray(payload?.photos) ? payload.photos : [])
+    .filter((photo) => Number.isInteger(photo?.id))
+    .filter((photo) => getLatestKnownPhotoById(photo.id));
+
+  if (changedPhotos.length > 0) {
+    syncBatchPhotoUpdates(changedPhotos, {
+      refreshModal: changedPhotos.some(
+        (photo) => photo.id === currentModalPhoto?.id
+      ),
+    });
+
+    if (isAnyPhotoFilterActive()) {
+      renderMonthGallery({ resetProgressive: true });
+    }
+
+    syncFavoriteFilterUi();
+  }
+
+  if (payload?.labelsChanged) {
+    loadPhotoLabelCatalog();
+  }
+}
+
+function syncSettingsMcpOptionGroup(group, datasetKey, isOn) {
+  group?.querySelectorAll('button').forEach((button) => {
+    const isActive = (button.dataset[datasetKey] === 'on') === isOn;
+    button.classList.toggle('is-active', isActive);
+    button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+}
+
+function getSettingsMcpStatusText(view) {
+  if (!view?.ok) {
+    return view?.message
+      ? `AI 連携の状態を読み込めませんでした: ${view.message}`
+      : 'AI 連携の状態を読み込めませんでした';
+  }
+
+  if (!view.enabled) {
+    return '停止中';
+  }
+
+  if (view.status === 'listening') {
+    return `待ち受け中: 127.0.0.1:${view.port}`;
+  }
+
+  if (view.status === 'port-in-use') {
+    return 'ポートが使われているため開始できません';
+  }
+
+  return 'AI 連携を開始できませんでした';
+}
+
+function renderSettingsMcpSection(view) {
+  if (!settingsMcpElements) {
+    return;
+  }
+
+  const {
+    enabledGroup,
+    statusText,
+    writeBlock,
+    writeGroup,
+    commandBlock,
+    commandText,
+    copyButton,
+    regenerateButton,
+  } = settingsMcpElements;
+  const isEnabled = Boolean(view?.ok && view.enabled);
+
+  syncSettingsMcpOptionGroup(enabledGroup, 'mcpEnabledOption', isEnabled);
+  syncSettingsMcpOptionGroup(
+    writeGroup,
+    'mcpWriteOption',
+    Boolean(view?.ok && view.allowWrite)
+  );
+  writeBlock.hidden = !isEnabled;
+  statusText.textContent = getSettingsMcpStatusText(view);
+  statusText.dataset.state =
+    view?.ok && view.enabled && view.status === 'listening' ? 'on' : 'off';
+  commandBlock.hidden = !isEnabled || !view.maskedCommand;
+  commandText.textContent = view?.maskedCommand || '';
+  copyButton.disabled = !isEnabled;
+  regenerateButton.disabled = !isEnabled;
+}
+
+async function refreshSettingsMcpSection() {
+  if (!settingsMcpElements || !window.electronAPI?.getMcpSettings) {
+    return;
+  }
+
+  renderSettingsMcpSection(await window.electronAPI.getMcpSettings());
+}
+
+async function setSettingsMcpEnabled(enabled) {
+  const view = await window.electronAPI.updateMcpSettings({ enabled });
+  renderSettingsMcpSection(view);
+
+  if (!view?.ok) {
+    showToast(getSettingsMcpStatusText(view));
+  }
+}
+
+async function setSettingsMcpAllowWrite(allowWrite) {
+  const view = await window.electronAPI.updateMcpSettings({ allowWrite });
+  renderSettingsMcpSection(view);
+
+  if (!view?.ok) {
+    showToast(getSettingsMcpStatusText(view));
+  }
+}
+
+async function copySettingsMcpConnectionCommand() {
+  const result = await window.electronAPI.copyMcpConnectionCommand();
+  showToast(
+    result?.ok
+      ? '接続コマンドをコピーしました'
+      : result?.message || 'コピーできませんでした'
+  );
+}
+
+async function regenerateSettingsMcpToken() {
+  const confirmed = await openConfirmModal({
+    title: 'トークンを作り直す',
+    message:
+      '今のトークンはすぐに使えなくなります。AI クライアントには、新しい接続コマンドを登録し直してください。続行しますか？',
+    confirmText: '作り直す',
+  });
+
+  if (!confirmed) {
+    return;
+  }
+
+  const view = await window.electronAPI.regenerateMcpToken();
+  renderSettingsMcpSection(view);
+  showToast(
+    view?.ok ? 'トークンを作り直しました' : getSettingsMcpStatusText(view)
+  );
+}
+
+function ensureSettingsMcpSection() {
+  if (
+    !settingsModalBody ||
+    !settingsDataSection ||
+    !window.electronAPI?.getMcpSettings
+  ) {
+    return null;
+  }
+
+  if (!settingsMcpSection) {
+    const section = document.createElement('div');
+    section.className = 'settings-section settings-mcp-section';
+
+    const titleWrap = document.createElement('div');
+    const title = document.createElement('p');
+    title.className = 'settings-section-title';
+    title.textContent = 'AI 連携（MCP）';
+    const description = document.createElement('p');
+    description.className = 'settings-section-meta';
+    description.textContent =
+      'Claude などの AI クライアントから、写真とワールドの情報を検索できます。AI に渡した内容は、その AI サービスに送られます。';
+    titleWrap.append(title, description);
+
+    const enabledGroup = createSettingsMcpOptionGroup(
+      'mcpEnabledOption',
+      [
+        ['off', 'オフ'],
+        ['on', 'オン'],
+      ],
+      (enabled) => {
+        setSettingsMcpEnabled(enabled);
+      }
+    );
+
+    const statusText = document.createElement('p');
+    statusText.className = 'settings-section-meta settings-mcp-status';
+    statusText.setAttribute('aria-live', 'polite');
+
+    const writeBlock = document.createElement('div');
+    writeBlock.className = 'settings-mcp-write-block';
+    const writeLabel = document.createElement('p');
+    writeLabel.className = 'settings-section-meta';
+    writeLabel.textContent = 'メモ・ラベル・お気に入りの変更を許可する';
+    const writeGroup = createSettingsMcpOptionGroup(
+      'mcpWriteOption',
+      [
+        ['off', '許可しない'],
+        ['on', '許可する'],
+      ],
+      (allowWrite) => {
+        setSettingsMcpAllowWrite(allowWrite);
+      }
+    );
+    const writeNote = document.createElement('p');
+    writeNote.className = 'settings-section-meta';
+    writeNote.textContent =
+      '写真の削除はできません。許可を変えたあとは、AI クライアント側で接続し直してください。';
+    writeBlock.append(writeLabel, writeGroup, writeNote);
+
+    const commandBlock = document.createElement('div');
+    commandBlock.className = 'settings-mcp-command-block';
+    const commandLabel = document.createElement('p');
+    commandLabel.className = 'settings-section-meta';
+    commandLabel.textContent = 'Claude Code に登録するコマンド（トークンは伏せて表示）';
+    const commandText = document.createElement('code');
+    commandText.className = 'settings-mcp-command';
+    commandBlock.append(commandLabel, commandText);
+
+    const actions = document.createElement('div');
+    actions.className = 'settings-mcp-actions';
+    const copyButton = document.createElement('button');
+    copyButton.type = 'button';
+    copyButton.className = 'small-action-button';
+    copyButton.textContent = '接続コマンドをコピー';
+    copyButton.addEventListener('click', () => {
+      copySettingsMcpConnectionCommand();
+    });
+    const regenerateButton = document.createElement('button');
+    regenerateButton.type = 'button';
+    regenerateButton.className = 'small-action-button secondary';
+    regenerateButton.textContent = 'トークンを作り直す';
+    regenerateButton.addEventListener('click', () => {
+      regenerateSettingsMcpToken();
+    });
+    actions.append(copyButton, regenerateButton);
+
+    const note = document.createElement('p');
+    note.className = 'settings-section-meta';
+    note.textContent =
+      'アプリを起動している間だけ使えます。写真の画像とファイルの場所は渡しません。';
+
+    section.append(
+      titleWrap,
+      enabledGroup,
+      statusText,
+      writeBlock,
+      commandBlock,
+      actions,
+      note
+    );
+    settingsDataSection.insertAdjacentElement('beforebegin', section);
+
+    settingsMcpSection = section;
+    settingsMcpElements = {
+      enabledGroup,
+      statusText,
+      writeBlock,
+      writeGroup,
+      commandBlock,
+      commandText,
+      copyButton,
+      regenerateButton,
+    };
+  }
+
+  refreshSettingsMcpSection();
+  return settingsMcpSection;
 }
 
 // ---------- v3.0.0 announcement ----------
@@ -22343,6 +22635,7 @@ function syncSettingsDataUi() {
     restoreAppDataBackupButton,
     exportPhotoCatalogCsvButton,
     exportPhotoCatalogJsonButton,
+    exportWorldCatalogCsvButton,
   ].filter(Boolean);
   const disabled = Boolean(isImporting);
 
@@ -22407,6 +22700,12 @@ function syncSettingsDataUi() {
   exportPhotoCatalogJsonButton?.setAttribute(
     'title',
     disabled ? '処理中はエクスポートできません' : '写真一覧をJSONで書き出し'
+  );
+  exportWorldCatalogCsvButton?.setAttribute(
+    'title',
+    disabled
+      ? '処理中はエクスポートできません'
+      : 'ワールド名・URL・作者をCSVで書き出し'
   );
 }
 
@@ -23435,6 +23734,7 @@ async function openSettingsModal() {
     resetScroll: true,
     resetMaintenanceStatus: true,
   });
+  refreshSettingsMcpSection();
 
   openSubModalElement(settingsModal);
 }
@@ -26435,6 +26735,24 @@ async function exportPhotoCatalogFromSettings(format) {
   });
 }
 
+async function exportWorldCatalogFromSettings() {
+  await runSettingsDataAction({
+    isBlocked: () => isImporting || !window.electronAPI.exportWorldCatalog,
+    busyStatus: 'ワールド一覧を書き出しています...',
+    progressMessage: 'ワールド一覧を書き出しています...',
+    run: () => window.electronAPI.exportWorldCatalog(),
+    buildSuccessStatus: (result) =>
+      `ワールド一覧CSV: ${result.fileName || '完了'} / ワールド ${
+        result.worldCount || 0
+      }件`,
+    buildSuccessToast: () => 'ワールド一覧をCSVで書き出しました',
+    buildErrorStatus: (message) =>
+      `ワールド一覧の書き出しに失敗しました: ${message}`,
+    buildErrorToast: (message) =>
+      `ワールド一覧の書き出しに失敗しました: ${message}`,
+  });
+}
+
 async function restoreAppDataBackupFromSettings() {
   await runSettingsDataAction({
     isBlocked: () => isImporting || !window.electronAPI.restoreAppDataBackup,
@@ -28185,6 +28503,10 @@ function bindSettingsModalControls() {
     await exportPhotoCatalogFromSettings('json');
   });
 
+  exportWorldCatalogCsvButton?.addEventListener('click', async () => {
+    await exportWorldCatalogFromSettings();
+  });
+
   addTrackedFolderButton?.addEventListener('click', async () => {
     const result = await window.electronAPI.addTrackedFolder();
 
@@ -28552,6 +28874,10 @@ function bindIpcEventListeners() {
     scheduleWorldCardRefresh();
   });
 
+  window.electronAPI.onMcpDataChanged?.((payload) => {
+    applyMcpPhotoChanges(payload);
+  });
+
   window.electronAPI.onAppUpdateStatus?.((payload) => {
     const message =
       typeof payload?.message === 'string' ? payload.message.trim() : '';
@@ -28586,6 +28912,8 @@ function initializeRendererUi() {
   ensureSettingsUiSkinSection();
   appendUiSkinStylesheetLink('world-card-stylesheet', './world-cards.css');
   appendUiSkinStylesheetLink('whats-new-stylesheet', './whats-new.css');
+  appendUiSkinStylesheetLink('mcp-settings-stylesheet', './mcp-settings.css');
+  ensureSettingsMcpSection();
   initializeUiSkin();
   initializeFontPreference();
   initializePhotoCardDensityPreference();
